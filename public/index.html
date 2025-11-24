@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebP Compression Tool</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20fill='none'%20stroke='%232dd4bf'%20stroke-linecap='round'%20stroke-linejoin='round'%20viewBox='0%200%2024%2024'%20stroke-width='2'><path%20d='M16%203h5v5m-4%2013h2a2%202%200%200%200%202-2m0-7v3m0-12-5%205M3%207V5a2%202%200%200%201%202-2m0%2018%204.144-4.144a1.21%201.21%200%200%201%201.712%200L13%2019M9%203h3'/><rect%20width='10'%20height='10'%20x='3'%20y='11'%20rx='1'/></svg>"
+    />
+  </head>
+
+  <body>
+    <div id="app">
+      <div id="mainMenu" class="drop-zone-mode center-content">
+        <div class="drop-area-box">
+          <h1>WebP Compression Tool</h1>
+          <p>Choose an action:</p>
+          <div class="button-container">
+            <button id="compareModeBtn" class="action-button">
+              📸 Single Image Compare
+            </button>
+            <button id="batchConvertBtn" class="action-button">
+              📂 Start Batch Conversion
+            </button>
+          </div>
+          <div id="status" class="status-message"></div>
+        </div>
+        <p class="hint">
+          Batch conversion uses settings from the bottom panel (JPG, PNG).
+        </p>
+      </div>
+
+      <div id="singleCompare" class="editor-mode hidden">
+        <header>
+          <h2>Single Image Comparator</h2>
+          <div class="header-controls">
+            <button id="mainMenuBtn" class="back-button">← Back to Menu</button>
+            <div id="editorStatus"></div>
+          </div>
+        </header>
+
+        <main id="singleCompareMain">
+          <div id="uploaderArea" class="comparison-wrapper">
+            <h3>Upload & Convert</h3>
+            <input
+              type="file"
+              id="imageUpload"
+              accept=".jpg, .jpeg, .png"
+              class="hidden"
+            />
+            <div id="uploadDropZone" class="upload-drop-zone center-content">
+              <p>
+                Drop a JPG/PNG image here or
+                <span class="upload-link">click to browse</span>
+              </p>
+            </div>
+            <p id="uploadStatus" class="status-message"></p>
+          </div>
+
+          <div id="singleSliderWrapper" class="comparison-wrapper hidden">
+            <h3>Comparison: <span id="comparisonFileName"></span></h3>
+            <div id="singleSlider" class="before-after-slider"></div>
+            <div class="comparison-info">
+              <span class="label original-label">Original</span>
+              <span class="label webp-label">WebP</span>
+            </div>
+            <div class="single-controls">
+              <button id="downloadWebPBtn">Download WebP</button>
+              <button id="reconvertBtn">Re-Convert</button>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <aside id="configPanel">
+        <h3>WebP Conversion Settings</h3>
+        <div class="setting-group">
+          <label for="qualityRange"
+            >Quality: <span id="qualityValue">75</span></label
+          >
+          <input type="range" id="qualityRange" min="1" max="100" value="75" />
+        </div>
+        <div class="setting-group">
+          <label for="effortRange"
+            >Effort (Speed/Compression): <span id="effortValue">4</span></label
+          >
+          <input type="range" id="effortRange" min="0" max="6" value="4" />
+        </div>
+        <div class="setting-group checkbox-group">
+          <input type="checkbox" id="losslessToggle" />
+          <label for="losslessToggle">Use Lossless Compression</label>
+        </div>
+        <p class="hint">
+          Changes apply instantly to Single Compare and are used by Batch
+          Conversion.
+        </p>
+      </aside>
+    </div>
+
+    <snack-bar id="snackbar"></snack-bar>
+    <input type="hidden" id="originalImageUrl" value="" />
+    <input type="hidden" id="webpImageUrl" value="" />
+    <script src="script.js"></script>
+  </body>
+</html>
